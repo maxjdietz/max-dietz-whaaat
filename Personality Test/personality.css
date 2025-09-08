@@ -211,14 +211,14 @@ img{
     
 }
 .popup{
-    animation: popup 5s;
+    animation: popup 1s;
      animation-fill-mode: forwards;
     
     
     
 }
 .popup2{
-    animation: popup 3                    s;
+    animation: popup 1s;
 
 }
 @keyframes popup{

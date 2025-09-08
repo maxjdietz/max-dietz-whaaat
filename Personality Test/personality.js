@@ -13,11 +13,17 @@ const sign = document.getElementById("sign");
 let questionNum = 0;
 let total = 0;
 
+
+//ALL QUESTIONS DISPLAYED!
 let questions = ["You catch a fish, what do you do with it?", "If you could open a narnia closet what would you find inside?", "What kind of hat do you wear?", "An army of rats attack you at the library, what do you do?", "An atomic bomb has hit boulder, what is your first reaction?", "You get stabbed in the eye with a piece of glass, what is your first reaction?", "Would you give a mouse a cookie?"];
 
+//IMAGES
+
+let transiton_images = ["../Images/fun1.jpg", "../Images/fun2.jpg",  "../Images/fun3.jpg", "../Images/fun4.jpg", "../Images/fun5.jpg", "../Images/fun6.jpg", "../Images/fun7.jpg"]
 
 
 
+//ALL QUESTION OPTIONS ARRAY
 let first_option = ["Watch it die, and then leave it there", "The Library", "Beanie", "Hide", "send an email to the professor, saying you can't make class next week, they will understand.", "Bleed out and die.", "No, it’s mine"];
 let second_option = ["watch it die, and eat it later.", "Computer Lab", "Beret", "Let them use the library's resources.", "Finish your yerba matte ", "Ouch, leave me alone I’m hurt", "Yes, but only a nimble"];
 let third_option = ["Set it free", "Ship Yard", "Baseball cap", "Join Them", "Call your mother", "Oh wow, half off contact for the rest of my life.", "No, double it and pass it to the next mouse."];
@@ -44,6 +50,12 @@ insult_button.addEventListener("click", async () => {
 });
 
 
+
+function randomNum(){
+  let randomNumber = Math.floor(Math.floor(Math.random() * 7));
+  return randomNumber; 
+
+}
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -75,18 +87,7 @@ function complex_calculation(){
 
 
 async function changeQuestion(question_selected){
-  image.classList.toggle("popup2")
-   screen.style.visibility = "hidden";
-    question.style.visibility = "hidden";
-  await sleep (1000);
-     screen.style.visibility = "visible";
-    question.style.visibility = "visible";
-    
-  
-  question.style.fontSize = "30px";
-  p_value.style.marginTop = "30px"
- 
-  if (questionNum > 6){
+   if (questionNum > 6){
     console.log("TESTTTTTT");
     complex_calculation();
     p_value.style.marginTop = "30px"
@@ -94,6 +95,23 @@ async function changeQuestion(question_selected){
     return;
 
   }
+  image.classList.toggle("popup2")
+   screen.style.visibility = "hidden";
+    question.style.visibility = "hidden";
+    console.log(randomNum);
+    let num = randomNum(); 
+    image.src = transiton_images[num];
+  await sleep (1000);
+  image.classList.toggle("popup2")
+     screen.style.visibility = "visible";
+    question.style.visibility = "visible";
+    
+  
+  question.style.fontSize = "30px";
+  // p_value.style.marginTop = "30px";
+ 
+ 
+  console.log("TSETINGNGNGN")
   option_a.textContent = first_option[questionNum];
   option_b.textContent = second_option[questionNum];
   option_c.textContent = third_option[questionNum];
