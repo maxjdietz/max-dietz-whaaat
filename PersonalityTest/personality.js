@@ -1,6 +1,6 @@
 const insult_button = document.getElementById("insult_button");
 
-insult_button.addEventListener("click", changeText);
+// insult_button.addEventListener("click", changeText);
 const option_a = document.getElementById("p_test_item1");
 const option_b = document.getElementById("p_test_item2");
 const option_c = document.getElementById("p_test_item3");
@@ -122,11 +122,11 @@ async function changeQuestion(question_selected){
   total += question_selected;
 }
 
-async function changeText(){
-  console.log("TESTT")
-  insult_button.textContent = "Insult";
-  insult_button.style.backgroundColor = "green";
-  await sleep(2000);
-  insult_button.textContent = "test";
-  insult_button.style.backgroundColor = "red";
-}
+// async function changeText(){
+//   console.log("TESTT")
+//   insult_button.textContent = "Insult";
+//   insult_button.style.backgroundColor = "green";
+//   await sleep(2000);
+//   insult_button.textContent = "test";
+//   insult_button.style.backgroundColor = "red";
+// }
